@@ -36,6 +36,8 @@
     --font-display: "Fraunces", Georgia, serif;
     --font-body: "Inter", system-ui, sans-serif;
     --header-height: 4rem;
+    /* Footer content wraps on phones, so it is taller there */
+    --footer-height: 9.5rem;
     --radius: 1rem;
     --content-width: 72rem;
     --page-padding: max(1.25rem, (100% - var(--content-width)) / 2);
@@ -663,8 +665,12 @@ dialog::backdrop {
 /* ==========================================================
    Contact (Ota yhteyttä)
    ========================================================== */
+/* Contact and footer fit on one screen together */
 .contact {
     justify-items: center;
+    gap: 1.5rem;
+    min-height: calc(100svh - var(--header-height) - var(--footer-height));
+    padding-block: clamp(2rem, 6vw, 4rem);
     text-align: center;
 }
 .contact-links {
@@ -687,6 +693,7 @@ dialog::backdrop {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    min-height: var(--footer-height);
     padding: 2rem var(--page-padding);
     border-top: 1px solid var(--color-raised);
     color: var(--color-muted);
@@ -743,6 +750,10 @@ dialog::backdrop {
    ========================================================== */
 /* Landscape tablets and desktops */
 @media (min-width: 900px) {
+    /* Footer fits on one row */
+    :root {
+        --footer-height: 7rem;
+    }
     /* Header and navigation */
     .site-header {
         padding: 0 2rem;
