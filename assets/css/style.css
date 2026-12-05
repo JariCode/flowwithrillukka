@@ -38,6 +38,7 @@
     --header-height: 4rem;
     --radius: 1rem;
     --content-width: 72rem;
+    --page-padding: max(1.25rem, (100% - var(--content-width)) / 2);
 }
 /* ==========================================================
    Base
@@ -50,6 +51,7 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: var(--header-height);
+    scroll-snap-type: y proximity;
 }
 body {
     margin: 0;
@@ -66,6 +68,15 @@ h3 {
     font-family: var(--font-display);
     font-weight: 500;
     line-height: 1.1;
+}
+h1 {
+    font-size: clamp(2.5rem, 1.5rem + 5vw, 5rem);
+}
+h2 {
+    font-size: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+}
+h3 {
+    font-size: 1.35rem;
 }
 h1 em,
 h2 em {
@@ -101,10 +112,638 @@ a {
 .skip-link:focus {
     top: 1rem;
 }
-/* Respect users who have turned off animations */
+/* ==========================================================
+   Shared text styles
+   ========================================================== */
+.eyebrow {
+    margin-bottom: 0.75rem;
+    color: var(--color-accent-2);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+.muted {
+    color: var(--color-muted);
+}
+.lead {
+    font-size: 1.2em;
+}
+/* ==========================================================
+   Buttons
+   ========================================================== */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    min-height: 2.75rem;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.button-primary {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+}
+.button-primary:hover {
+    background-color: var(--color-accent-2);
+}
+.button-secondary {
+    background-color: transparent;
+    color: var(--color-text);
+}
+.button-secondary:hover {
+    background-color: var(--color-raised);
+}
+/* Round icon button (arrows, close) */
+.round-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-raised);
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+}
+.round-button:hover {
+    border-color: var(--color-accent);
+}
+/* Button that looks like a link (privacy notice in footer) */
+.link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+/* ==========================================================
+   Header and navigation (mobile first)
+   ========================================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+    padding: 0 1.25rem;
+    border-bottom: 1px solid var(--color-raised);
+    background-color: rgb(20 17 15 / 0.85);
+    backdrop-filter: blur(10px);
+}
+.brand {
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+.brand-accent {
+    color: var(--color-accent);
+}
+.menu-button {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-raised);
+    border-radius: 0.75rem;
+    background: none;
+    color: var(--color-text);
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+/* Phones and portrait tablets: full-screen menu, hidden until opened */
+.main-nav {
+    display: none;
+}
+.main-nav.is-open {
+    position: fixed;
+    inset: var(--header-height) 0 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-bg);
+}
+.main-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+.main-nav a {
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    text-decoration: none;
+}
+.main-nav a:hover {
+    color: var(--color-accent);
+}
+.main-nav .nav-cta {
+    display: inline-block;
+    padding: 0.6rem 1.4rem;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+}
+/* Stops the page scrolling behind the open menu or dialog */
+body.no-scroll {
+    overflow: hidden;
+}
+/* ==========================================================
+   Sections: shared layout
+   ========================================================== */
+main > section {
+    display: grid;
+    align-content: center;
+    gap: 3rem;
+    min-height: calc(100svh - var(--header-height));
+    padding-block: clamp(4rem, 10vw, 7rem);
+    padding-inline: var(--page-padding);
+    scroll-snap-align: start;
+}
+/* ==========================================================
+   Hero (Etusivu)
+   ========================================================== */
+.hero {
+    align-items: center;
+}
+.hero-text {
+    max-width: 38rem;
+}
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+/* Oval portraits, the site's signature look */
+.hero-image,
+.about-image {
+    justify-self: center;
+    width: min(100%, 22rem);
+    margin: 0;
+}
+.hero-image img,
+.about-image img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+}
+.hero-image img {
+    transform: rotate(-4deg);
+}
+.about-image img {
+    transform: rotate(4deg);
+}
+/* ==========================================================
+   About (Kuka olen)
+   ========================================================== */
+.about {
+    align-items: center;
+}
+.about-text {
+    max-width: 40rem;
+}
+.expertise {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.expertise li {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--color-raised);
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+/* ==========================================================
+   Works (Töitäni): filters, info and carousel
+   ========================================================== */
+.works-info {
+    min-width: 0;
+}
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+/* Filter buttons are created by main.js */
+.filter-button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-raised);
+    border-radius: 999px;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.filter-button:hover {
+    border-color: var(--color-accent);
+}
+.filter-button[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+}
+.count {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+}
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+.chips li {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background-color: var(--color-raised);
+    color: var(--color-accent-2);
+    font-size: 0.85rem;
+}
+.carousel-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+.carousel {
+    min-width: 0;
+}
+.carousel ul {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0 0 1rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--color-accent) var(--color-raised);
+    scrollbar-width: thin;
+}
+/* Video cards are created by main.js */
+.video-card {
+    flex: 0 0 clamp(12rem, 60vw, 15rem);
+    scroll-snap-align: start;
+}
+.video-card-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--color-raised);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    text-align: left;
+    overflow: hidden;
+    cursor: pointer;
+}
+.video-card-button:hover,
+.video-card.is-active .video-card-button {
+    border-color: var(--color-accent);
+}
+.video-card img {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+}
+.video-card-text {
+    display: block;
+    padding: 0.75rem 1rem;
+}
+.video-card-number {
+    display: block;
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.video-card-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+}
+/* Thin bar under the carousel, width set by main.js */
+.progress {
+    height: 3px;
+    margin: 0.5rem 0 0;
+    border-radius: 999px;
+    background-color: var(--color-raised);
+    overflow: hidden;
+}
+.progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background-color: var(--color-accent);
+    transition: width 0.3s;
+}
+/* ==========================================================
+   Dialogs: shared styles (video player and privacy notice)
+   ========================================================== */
+dialog {
+    margin: auto;
+    border: 1px solid var(--color-raised);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+dialog::backdrop {
+    background-color: rgb(0 0 0 / 0.75);
+}
+/* ==========================================================
+   Video player dialog
+   ========================================================== */
+.player {
+    width: min(92vw, 26rem);
+    padding: 1rem;
+}
+.player .round-button {
+    display: flex;
+    margin: 0 0 0.75rem auto;
+}
+.player figure {
+    margin: 0 0 1rem;
+}
+.player video {
+    display: block;
+    width: 100%;
+    max-height: 70svh;
+    aspect-ratio: 9 / 16;
+    border-radius: calc(var(--radius) / 2);
+    background-color: #000;
+}
+.player h3 {
+    margin-bottom: 0.5rem;
+}
+.player p {
+    margin: 0;
+}
+/* ==========================================================
+   Background (Taustani): timelines
+   ========================================================== */
+.background-intro {
+    max-width: 40rem;
+}
+.background-timelines {
+    display: grid;
+    gap: 2.5rem;
+}
+.timeline {
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+    border-left: 2px solid var(--color-raised);
+    list-style: none;
+}
+.timeline li {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+.timeline li:last-child {
+    margin-bottom: 0;
+}
+/* Copper dot on the line */
+.timeline li::before {
+    content: "";
+    position: absolute;
+    top: 0.45em;
+    left: calc(-1.5rem - 6px);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+}
+.timeline strong {
+    display: block;
+    font-weight: 600;
+}
+.timeline p {
+    margin: 0;
+}
+/* ==========================================================
+   Services (Palveluni)
+   ========================================================== */
+.services {
+    align-items: center;
+}
+.quote {
+    margin: 2rem 0 0;
+    padding: 1.5rem;
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background-color: var(--color-surface);
+}
+.quote blockquote {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-style: italic;
+}
+.quote blockquote p {
+    margin: 0;
+}
+.quote figcaption {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+/* Numbers 01, 02, 03 come from a CSS counter */
+.service-list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: service;
+}
+.service-card {
+    padding: 1.5rem;
+    border: 1px solid var(--color-raised);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    counter-increment: service;
+}
+.service-card::before {
+    content: counter(service, decimal-leading-zero);
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+}
+.service-card p {
+    margin: 0;
+}
+/* ==========================================================
+   Contact (Ota yhteyttä)
+   ========================================================== */
+.contact {
+    justify-items: center;
+    text-align: center;
+}
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    font-style: normal;
+}
+.contact-note {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+/* ==========================================================
+   Footer
+   ========================================================== */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 2rem var(--page-padding);
+    border-top: 1px solid var(--color-raised);
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+.site-footer p {
+    margin: 0;
+}
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+/* Big enough to tap on phones */
+.footer-links a,
+.footer-links .link-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+}
+/* ==========================================================
+   Privacy notice dialog
+   ========================================================== */
+.privacy {
+    width: min(92vw, 40rem);
+    max-height: 85svh;
+    padding: 1.5rem;
+    overflow-y: auto;
+}
+.privacy-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.privacy-header h2 {
+    margin: 0;
+    font-size: 1.75rem;
+}
+.privacy h3 {
+    margin: 1.5rem 0 0.5rem;
+    color: var(--color-accent-2);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+}
+/* ==========================================================
+   Media queries (all in one place, smallest screen first)
+   ========================================================== */
+/* Landscape tablets and desktops */
+@media (min-width: 900px) {
+    /* Header and navigation */
+    .site-header {
+        padding: 0 2rem;
+    }
+    .menu-button {
+        display: none;
+    }
+    .main-nav,
+    .main-nav.is-open {
+        position: static;
+        display: block;
+        background: none;
+    }
+    .main-nav ul {
+        flex-direction: row;
+        align-items: center;
+        gap: 1.25rem;
+    }
+    .main-nav a {
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+    }
+    /* Hero and About: text and portrait side by side */
+    .hero {
+        grid-template-columns: 1.1fr 0.9fr;
+    }
+    .about {
+        grid-template-columns: 1.1fr 0.9fr;
+    }
+    .hero-image,
+    .about-image {
+        width: min(100%, 26rem);
+    }
+    /* Works: info on the left, carousel on the right */
+    .works {
+        grid-template-columns: 20rem 1fr;
+        align-items: center;
+    }
+    /* Background: two timelines side by side */
+    .background-timelines {
+        grid-template-columns: 1fr 1fr;
+    }
+    /* Services: intro and cards side by side */
+    .services {
+        grid-template-columns: 1fr 1.2fr;
+    }
+}
+/* Large desktops */
+@media (min-width: 1180px) {
+    /* Header and navigation */
+    .main-nav ul {
+        gap: 2rem;
+    }
+    /* Works */
+    .video-card {
+        flex-basis: 16rem;
+    }
+}
+/* Users who have turned off animations */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+        scroll-snap-type: none;
     }
     *,
     *::before,
