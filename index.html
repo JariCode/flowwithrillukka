@@ -115,6 +115,44 @@
                     loading="lazy">
             </figure>
         </section>
+        <!-- 3. Works: video carousel -->
+        <section id="tyot" class="works" aria-labelledby="tyot-otsikko">
+            <!-- Heading, filters and info about the selected video -->
+            <div class="works-info">
+                <p class="eyebrow">Töitäni</p>
+                <h2 id="tyot-otsikko"><span id="video-count">13</span> videota, <em>oma käsikirjoitus</em> jokaisessa.</h2>
+                <!-- Filter buttons are created by main.js -->
+                <div id="video-filters" class="filters" role="group" aria-label="Suodata videoita"></div>
+                <!-- Selected video -->
+                <p class="count" aria-live="polite"><span id="video-current">01</span> / <span id="video-total">13</span></p>
+                <p id="video-brand" class="video-brand"></p>
+                <p id="video-product" class="video-product"></p>
+                <ul class="chips">
+                    <li>Oma käsikirjoitus</li>
+                    <li id="video-category"></li>
+                </ul>
+                <!-- Carousel controls -->
+                <p class="carousel-controls">
+                    <button id="video-prev" class="round-button" type="button" aria-label="Edellinen video">←</button>
+                    <button id="video-next" class="round-button" type="button" aria-label="Seuraava video">→</button>
+                    <button id="video-watch" class="button button-primary" type="button">▶ Katso</button>
+                </p>
+            </div>
+            <!-- Carousel: video cards are created by main.js -->
+            <div class="carousel">
+                <ul id="video-track" class="video-track" aria-label="Videot"></ul>
+                <noscript><p>Videoiden selaaminen vaatii, että JavaScript on selaimessa käytössä.</p></noscript>
+                <p class="progress" aria-hidden="true"><span id="video-progress"></span></p>
+            </div>
+            <!-- Video player window, opens on top of the page -->
+            <dialog id="video-player" class="player" aria-labelledby="video-player-title">
+                <button id="video-player-close" class="round-button player-close" type="button" aria-label="Sulje video">✕</button>
+                <figure id="video-player-media" class="player-media"></figure>
+                <p class="eyebrow">Video <span id="video-player-number"></span></p>
+                <h3 id="video-player-title"></h3>
+                <p id="video-player-product"></p>
+            </dialog>
+        </section>
     </main>
     <!-- Scripts: video list first, then the main script -->
     <script src="assets/js/videos.js"></script>
