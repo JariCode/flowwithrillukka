@@ -44,7 +44,44 @@
 
 <body>
 
-    <!-- Page content will be added here step by step -->
+    <!-- Skip link: lets keyboard users jump straight to the content -->
+    <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
+
+    <!-- Site header with navigation -->
+    <header class="site-header">
+
+        <!-- Brand name, links to the top of the page -->
+        <a class="brand" href="#alku">
+            Riina <span class="brand-accent">Harjunpää</span>
+        </a>
+
+        <!-- Menu button, visible only on phones and tablets -->
+        <button
+            class="menu-button"
+            type="button"
+            aria-controls="paavalikko"
+            aria-expanded="false"
+            aria-label="Avaa valikko">
+            ☰
+        </button>
+
+        <!-- Main navigation -->
+        <nav id="paavalikko" class="main-nav" aria-label="Päävalikko">
+            <ul>
+                <li><a href="#kuka">Kuka olen</a></li>
+                <li><a href="#tyot">Töitäni</a></li>
+                <li><a href="#tausta">Taustani</a></li>
+                <li><a href="#palvelut">Palveluni</a></li>
+                <li><a class="nav-cta" href="#yhteys">Ota yhteyttä</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- Main content: sections are added here in the next steps -->
+    <main id="sisalto">
+
+    </main>
 
     <!-- Scripts: video list first, then the main script -->
     <script src="assets/js/videos.js"></script>
