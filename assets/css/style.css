@@ -395,17 +395,26 @@ main > section {
     font-family: var(--font-display);
     font-size: 1.5rem;
 }
+/* Brand and product stay on one line so the column keeps its height */
 .video-brand {
     margin-bottom: 0.25rem;
     font-family: var(--font-display);
     font-size: 1.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 .video-product {
     color: var(--color-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
+/* Chips on top of each other: always two rows, whatever the category */
 .chips {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 0.5rem;
     margin: 0 0 1.5rem;
     padding: 0;
@@ -774,7 +783,7 @@ dialog::backdrop {
     /* Works: info on the left, carousel on the right */
     .works {
         grid-template-columns: 20rem 1fr;
-        align-items: center;
+        align-items: start;
     }
     /* Background: two timelines side by side */
     .background-timelines {
