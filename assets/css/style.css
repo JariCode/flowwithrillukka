@@ -202,6 +202,14 @@ a {
     height: var(--header-height);
     padding: 0 1.25rem;
     border-bottom: 1px solid var(--color-raised);
+}
+/* See-through blurred background. It is on its own layer, because
+   a blur on the header itself would trap the fixed mobile menu inside it */
+.site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background-color: rgb(20 17 15 / 0.85);
     backdrop-filter: blur(10px);
 }
