@@ -1,0 +1,13 @@
+# Secrets
+.env
+.env.*
+
+# Claude Code
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# Editor and OS
+.vscode/
+.DS_Store
+Thumbs.db
