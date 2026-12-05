@@ -82,6 +82,11 @@ desktopQuery.addEventListener('change', function () {
 /* ==========================================================
    Works: filters, carousel and video player
    ========================================================== */
+const worksSection = document.getElementById('tyot');
+const worksInfo = document.querySelector('.works-info');
+const carousel = document.querySelector('.carousel');
+const counter = document.querySelector('.works-info .count');
+const autoplayButton = document.getElementById('video-autoplay');
 const videoCount = document.getElementById('video-count');
 const filters = document.getElementById('video-filters');
 const counterCurrent = document.getElementById('video-current');
@@ -126,6 +131,7 @@ function buildCard(video, index) {
     button.append(image, text);
     // Clicking a card selects it and opens the player
     button.addEventListener('click', function () {
+        stopAutoplay();
         setCurrent(index);
         openPlayer();
     });
@@ -231,11 +237,93 @@ function openPlayer() {
     playerProduct.textContent = video.product;
     document.body.classList.add('no-scroll');
     player.showModal();
+    updateAutoplay();
 }
+/* ----------------------------------------------------------
+   Automatic browsing (WCAG 2.2.2: can be paused)
+   ---------------------------------------------------------- */
+const AUTOPLAY_DELAY = 5000;
+// Stopped by the user (button, arrows, cards, filters or touch)
+let autoplayStopped = prefersReducedMotion();
+// Paused for a moment: pointer or focus on the carousel, or section off screen
+let pointerInside = false;
+let focusInside = false;
+let worksVisible = false;
+let autoplayTimer = null;
+// Starts or stops the timer to match the current state
+function updateAutoplay() {
+    const shouldRun =
+        !autoplayStopped &&
+        !pointerInside &&
+        !focusInside &&
+        !player.open &&
+        worksVisible;
+    if (shouldRun && autoplayTimer === null) {
+        autoplayTimer = window.setInterval(function () {
+            goTo(currentIndex + 1);
+        }, AUTOPLAY_DELAY);
+    } else if (!shouldRun && autoplayTimer !== null) {
+        window.clearInterval(autoplayTimer);
+        autoplayTimer = null;
+    }
+}
+// Updates the button and the screen reader counter, then the timer
+function setAutoplayStopped(stopped) {
+    autoplayStopped = stopped;
+    autoplayButton.setAttribute('aria-pressed', String(stopped));
+    autoplayButton.setAttribute(
+        'aria-label',
+        stopped ? 'Jatka automaattista selausta' : 'Pysäytä automaattinen selaus'
+    );
+    // \uFE0E shows the symbol as text, not as a coloured emoji
+    autoplayButton.textContent = stopped ? '▶\uFE0E' : '⏸\uFE0E';
+    // A counter changing every 5 seconds would be read out all the time
+    counter.setAttribute('aria-live', stopped ? 'polite' : 'off');
+    updateAutoplay();
+}
+function stopAutoplay() {
+    if (!autoplayStopped) {
+        setAutoplayStopped(true);
+    }
+}
+autoplayButton.addEventListener('click', function () {
+    setAutoplayStopped(!autoplayStopped);
+});
+// Pause while the pointer or keyboard focus is on the carousel or its info
+[worksInfo, carousel].forEach(function (area) {
+    area.addEventListener('mouseenter', function () {
+        pointerInside = true;
+        updateAutoplay();
+    });
+    area.addEventListener('mouseleave', function () {
+        pointerInside = false;
+        updateAutoplay();
+    });
+    area.addEventListener('focusin', function () {
+        focusInside = true;
+        updateAutoplay();
+    });
+    area.addEventListener('focusout', function (event) {
+        const next = event.relatedTarget;
+        focusInside = Boolean(next) && (worksInfo.contains(next) || carousel.contains(next));
+        updateAutoplay();
+    });
+});
+// Touching the carousel or choosing a filter stops browsing for good
+carousel.addEventListener('pointerdown', stopAutoplay);
+filters.addEventListener('click', stopAutoplay);
+// Run only while the works section is on screen
+const worksObserver = new IntersectionObserver(function (entries) {
+    worksVisible = entries[0].isIntersecting;
+    updateAutoplay();
+});
+worksObserver.observe(worksSection);
 prevButton.addEventListener('click', function () {
+    stopAutoplay();
     goTo(currentIndex - 1);
 });
 nextButton.addEventListener('click', function () {
+    stopAutoplay();
     goTo(currentIndex + 1);
 });
 watchButton.addEventListener('click', openPlayer);
@@ -247,11 +335,13 @@ closeOnBackdropClick(player);
 player.addEventListener('close', function () {
     playerMedia.replaceChildren();
     document.body.classList.remove('no-scroll');
+    updateAutoplay();
 });
 // Start
 videoCount.textContent = String(VIDEOS.length);
 renderFilters();
 renderCards();
+setAutoplayStopped(autoplayStopped);
 /* ==========================================================
    Privacy notice
    ========================================================== */
