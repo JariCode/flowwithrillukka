@@ -254,11 +254,22 @@ a {
 .main-nav a:hover {
     color: var(--color-accent);
 }
+/* "Ota yhteyttä" looks and behaves like the "Katso työni" button */
 .main-nav .nav-cta {
-    display: inline-block;
-    padding: 0.6rem 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.7rem 1.4rem;
     border-radius: 999px;
     background-color: var(--color-accent);
+    color: var(--color-bg);
+    font-family: var(--font-body);
+    font-size: inherit;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+.main-nav .nav-cta:hover {
+    background-color: var(--color-accent-2);
     color: var(--color-bg);
 }
 /* Stops the page scrolling behind the open menu or dialog */
@@ -368,9 +379,21 @@ main > section {
     background-color: var(--color-accent);
     color: var(--color-bg);
 }
+.filter-count {
+    font-weight: 600;
+}
+/* Info about the selected video */
 .count {
     font-family: var(--font-display);
     font-size: 1.5rem;
+}
+.video-brand {
+    margin-bottom: 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+}
+.video-product {
+    color: var(--color-muted);
 }
 .chips {
     display: flex;
@@ -393,10 +416,12 @@ main > section {
     align-items: center;
     gap: 0.75rem;
 }
+/* Carousel: a row of cards that scrolls sideways */
 .carousel {
     min-width: 0;
 }
-.carousel ul {
+.video-track {
+    position: relative;
     display: flex;
     gap: 1rem;
     margin: 0;
@@ -415,6 +440,7 @@ main > section {
 .video-card-button {
     display: block;
     width: 100%;
+    height: 100%;
     padding: 0;
     border: 1px solid var(--color-raised);
     border-radius: var(--radius);
@@ -448,6 +474,18 @@ main > section {
     display: block;
     font-family: var(--font-display);
     font-size: 1.1rem;
+}
+.video-card-product {
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+.video-card-hook {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--color-accent-2);
+    font-size: 0.85rem;
+    font-style: italic;
 }
 /* Thin bar under the carousel, width set by main.js */
 .progress {
@@ -484,26 +522,32 @@ dialog::backdrop {
     width: min(92vw, 26rem);
     padding: 1rem;
 }
-.player .round-button {
+.player-close {
     display: flex;
     margin: 0 0 0.75rem auto;
 }
-.player figure {
+.player-media {
     margin: 0 0 1rem;
 }
-.player video {
+.player-media video,
+.player-media img {
     display: block;
     width: 100%;
-    max-height: 70svh;
+    max-height: 65svh;
+    margin-inline: auto;
     aspect-ratio: 9 / 16;
+    object-fit: cover;
     border-radius: calc(var(--radius) / 2);
     background-color: #000;
 }
+.player .eyebrow {
+    margin-bottom: 0.25rem;
+}
 .player h3 {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
 }
 .player p {
-    margin: 0;
+    margin-top: 0;
 }
 /* ==========================================================
    Background (Taustani): timelines
@@ -614,8 +658,8 @@ dialog::backdrop {
     font-style: normal;
 }
 .contact-note {
+    margin: 0;
     color: var(--color-muted);
-    font-size: 0.9rem;
 }
 /* ==========================================================
    Footer
@@ -630,6 +674,7 @@ dialog::backdrop {
     border-top: 1px solid var(--color-raised);
     color: var(--color-muted);
     font-size: 0.9rem;
+    scroll-snap-align: end;
 }
 .site-footer p {
     margin: 0;
@@ -701,6 +746,10 @@ dialog::backdrop {
     }
     .main-nav a {
         font-family: var(--font-body);
+        font-size: 0.95rem;
+    }
+    .main-nav .nav-cta {
+        padding: 0.5rem 1.2rem;
         font-size: 0.95rem;
     }
     /* Hero and About: text and portrait side by side */

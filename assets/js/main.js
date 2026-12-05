@@ -1,0 +1,271 @@
+'use strict';
+/*
+ * Main script for the portfolio page.
+ * Video data comes from videos.js (VIDEOS and CATEGORIES).
+ * Everything is built with the DOM API (createElement / textContent),
+ * never with innerHTML, so the data can never inject markup.
+ */
+/* ==========================================================
+   Helpers
+   ========================================================== */
+// Creates an element with an optional class and text
+function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) {
+        element.className = className;
+    }
+    if (text) {
+        element.textContent = text;
+    }
+    return element;
+}
+// Turns 1 into "01"
+function twoDigits(number) {
+    return String(number).padStart(2, '0');
+}
+// True if the user has turned off animations
+function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+// Closes a dialog when the dark area outside it is clicked
+function closeOnBackdropClick(dialog) {
+    dialog.addEventListener('click', function (event) {
+        if (event.target !== dialog) {
+            return;
+        }
+        const box = dialog.getBoundingClientRect();
+        const inside =
+            event.clientX >= box.left &&
+            event.clientX <= box.right &&
+            event.clientY >= box.top &&
+            event.clientY <= box.bottom;
+        if (!inside) {
+            dialog.close();
+        }
+    });
+}
+/* ==========================================================
+   Mobile menu
+   ========================================================== */
+const menuButton = document.querySelector('.menu-button');
+const mainNav = document.getElementById('paavalikko');
+const desktopQuery = window.matchMedia('(min-width: 900px)');
+function setMenuOpen(open) {
+    mainNav.classList.toggle('is-open', open);
+    document.body.classList.toggle('no-scroll', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Sulje valikko' : 'Avaa valikko');
+    menuButton.textContent = open ? '✕' : '☰';
+}
+menuButton.addEventListener('click', function () {
+    setMenuOpen(!mainNav.classList.contains('is-open'));
+});
+// Close the menu when a link is chosen
+mainNav.addEventListener('click', function (event) {
+    if (event.target.closest('a')) {
+        setMenuOpen(false);
+    }
+});
+// Close the menu with the Esc key and move focus back to the button
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && mainNav.classList.contains('is-open')) {
+        setMenuOpen(false);
+        menuButton.focus();
+    }
+});
+// Close the menu if the screen grows to desktop size
+desktopQuery.addEventListener('change', function () {
+    if (desktopQuery.matches) {
+        setMenuOpen(false);
+    }
+});
+/* ==========================================================
+   Works: filters, carousel and video player
+   ========================================================== */
+const videoCount = document.getElementById('video-count');
+const filters = document.getElementById('video-filters');
+const counterCurrent = document.getElementById('video-current');
+const counterTotal = document.getElementById('video-total');
+const infoBrand = document.getElementById('video-brand');
+const infoProduct = document.getElementById('video-product');
+const infoCategory = document.getElementById('video-category');
+const prevButton = document.getElementById('video-prev');
+const nextButton = document.getElementById('video-next');
+const watchButton = document.getElementById('video-watch');
+const track = document.getElementById('video-track');
+const progress = document.getElementById('video-progress');
+const player = document.getElementById('video-player');
+const playerClose = document.getElementById('video-player-close');
+const playerMedia = document.getElementById('video-player-media');
+const playerNumber = document.getElementById('video-player-number');
+const playerTitle = document.getElementById('video-player-title');
+const playerProduct = document.getElementById('video-player-product');
+// Videos shown with the current filter, and the selected one
+let visibleVideos = VIDEOS;
+let currentIndex = 0;
+// One card in the carousel
+function buildCard(video, index) {
+    const item = createElement('li', 'video-card');
+    const button = createElement('button', 'video-card-button');
+    button.type = 'button';
+    // Cover image: the text next to it already tells what it is
+    const image = createElement('img');
+    image.src = video.poster;
+    image.alt = '';
+    image.width = 270;
+    image.height = 480;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    const text = createElement('span', 'video-card-text');
+    text.append(createElement('span', 'video-card-number', twoDigits(VIDEOS.indexOf(video) + 1)));
+    text.append(createElement('span', 'video-card-title', video.brand));
+    text.append(createElement('span', 'video-card-product', video.product));
+    if (video.hook) {
+        text.append(createElement('span', 'video-card-hook', '”' + video.hook + '”'));
+    }
+    button.append(image, text);
+    // Clicking a card selects it and opens the player
+    button.addEventListener('click', function () {
+        setCurrent(index);
+        openPlayer();
+    });
+    item.append(button);
+    return item;
+}
+// Builds all cards for the current filter
+function renderCards() {
+    track.replaceChildren(...visibleVideos.map(buildCard));
+    track.scrollLeft = 0;
+    counterTotal.textContent = twoDigits(visibleVideos.length);
+    setCurrent(0);
+}
+// Marks one video as selected and updates the info texts
+function setCurrent(index) {
+    currentIndex = index;
+    const video = visibleVideos[index];
+    Array.from(track.children).forEach(function (item, itemIndex) {
+        const button = item.querySelector('button');
+        const active = itemIndex === index;
+        item.classList.toggle('is-active', active);
+        if (active) {
+            button.setAttribute('aria-current', 'true');
+        } else {
+            button.removeAttribute('aria-current');
+        }
+    });
+    counterCurrent.textContent = twoDigits(index + 1);
+    infoBrand.textContent = video.brand;
+    infoProduct.textContent = video.product;
+    infoCategory.textContent = CATEGORIES[video.category];
+    progress.style.width = ((index + 1) / visibleVideos.length) * 100 + '%';
+}
+// Moves to a video; after the last one it starts again from the first
+function goTo(index) {
+    const total = visibleVideos.length;
+    const target = (index + total) % total;
+    const item = track.children[target];
+    track.scrollTo({
+        left: item.offsetLeft,
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+    });
+    setCurrent(target);
+}
+// One filter button, e.g. "Kaikki 13"
+function buildFilterButton(key, label, count, pressed) {
+    const button = createElement('button', 'filter-button', label);
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(pressed));
+    button.append(' ', createElement('span', 'filter-count', String(count)));
+    button.addEventListener('click', function () {
+        filters.querySelectorAll('.filter-button').forEach(function (other) {
+            other.setAttribute('aria-pressed', String(other === button));
+        });
+        if (key === 'all') {
+            visibleVideos = VIDEOS;
+        } else {
+            visibleVideos = VIDEOS.filter(function (video) {
+                return video.category === key;
+            });
+        }
+        renderCards();
+    });
+    return button;
+}
+// "Kaikki" plus one button for each group that has videos
+function renderFilters() {
+    const buttons = [buildFilterButton('all', 'Kaikki', VIDEOS.length, true)];
+    Object.keys(CATEGORIES).forEach(function (key) {
+        const count = VIDEOS.filter(function (video) {
+            return video.category === key;
+        }).length;
+        if (count > 0) {
+            buttons.push(buildFilterButton(key, CATEGORIES[key], count, false));
+        }
+    });
+    filters.replaceChildren(...buttons);
+}
+// Opens the selected video in the player window
+function openPlayer() {
+    const video = visibleVideos[currentIndex];
+    let media;
+    if (video.video) {
+        // Real video: loaded only now, with the browser's own controls
+        media = createElement('video');
+        media.controls = true;
+        media.preload = 'none';
+        media.playsInline = true;
+        media.poster = video.poster;
+        media.src = video.video;
+        media.setAttribute('aria-label', video.brand + ': ' + video.product);
+    } else {
+        // Cover image until the real video file is available
+        media = createElement('img');
+        media.src = video.poster;
+        media.alt = video.alt;
+        media.width = 270;
+        media.height = 480;
+    }
+    playerMedia.replaceChildren(media);
+    playerNumber.textContent = (VIDEOS.indexOf(video) + 1) + ' / ' + VIDEOS.length;
+    playerTitle.textContent = video.brand;
+    playerProduct.textContent = video.product;
+    document.body.classList.add('no-scroll');
+    player.showModal();
+}
+prevButton.addEventListener('click', function () {
+    goTo(currentIndex - 1);
+});
+nextButton.addEventListener('click', function () {
+    goTo(currentIndex + 1);
+});
+watchButton.addEventListener('click', openPlayer);
+playerClose.addEventListener('click', function () {
+    player.close();
+});
+closeOnBackdropClick(player);
+// When the player closes (button, Esc or backdrop): stop the video
+player.addEventListener('close', function () {
+    playerMedia.replaceChildren();
+    document.body.classList.remove('no-scroll');
+});
+// Start
+videoCount.textContent = String(VIDEOS.length);
+renderFilters();
+renderCards();
+/* ==========================================================
+   Privacy notice
+   ========================================================== */
+const privacy = document.getElementById('privacy');
+const privacyOpen = document.getElementById('privacy-open');
+const privacyClose = document.getElementById('privacy-close');
+privacyOpen.addEventListener('click', function () {
+    document.body.classList.add('no-scroll');
+    privacy.showModal();
+});
+privacyClose.addEventListener('click', function () {
+    privacy.close();
+});
+closeOnBackdropClick(privacy);
+privacy.addEventListener('close', function () {
+    document.body.classList.remove('no-scroll');
+});
