@@ -243,6 +243,29 @@
             <p class="contact-note" lang="en">Service also in English</p>
         </section>
     </main>
+    <!-- Site footer -->
+    <footer class="site-footer">
+        <p>© <time datetime="2026">2026</time> Riina Harjunpää</p>
+        <ul class="footer-links">
+            <li><button id="privacy-open" class="link-button" type="button" aria-haspopup="dialog">Tietosuojaseloste</button></li>
+            <li><a href="#alku">Takaisin ylös ↑</a></li>
+        </ul>
+    </footer>
+    <!-- Privacy notice window -->
+    <dialog id="privacy" class="privacy" aria-labelledby="privacy-title">
+        <header class="privacy-header">
+            <h2 id="privacy-title">Tietosuojaseloste</h2>
+            <button id="privacy-close" class="round-button" type="button" aria-label="Sulje tietosuojaseloste">✕</button>
+        </header>
+        <h3>Henkilötietojen keruu</h3>
+        <p>Sivusto ei kerää kävijöiden henkilötietoja, eikä sivustolla käytetä evästeitä, analytiikkaa tai seurantaa.</p>
+        <h3>Yhteydenotot</h3>
+        <p>Sähköpostitse tai puhelimitse annettuja tietoja käytetään ainoastaan yhteydenottoon vastaamiseen ja mahdolliseen yhteistyöhön. Tietoja ei luovuteta kolmansille osapuolille.</p>
+        <h3>Säilytys</h3>
+        <p>Tiedot poistetaan, kun niitä ei enää tarvita.</p>
+        <h3>Oikeutesi</h3>
+        <p>Sinulla on oikeus tarkastaa sinusta tallennetut tiedot ja pyytää niiden poistamista sivuston yhteystietojen kautta.</p>
+    </dialog>
     <!-- Scripts: video list first, then the main script -->
     <script src="assets/js/videos.js"></script>
     <script src="assets/js/main.js"></script>
