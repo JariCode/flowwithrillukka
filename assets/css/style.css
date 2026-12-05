@@ -1,0 +1,115 @@
+/* ==========================================================
+   Fonts (self-hosted, licence files in assets/fonts/)
+   ========================================================== */
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/fraunces-latin-wght-italic.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+/* ==========================================================
+   Colours, fonts and sizes in one place
+   ========================================================== */
+:root {
+    --color-bg: #14110F;
+    --color-surface: #1F1A17;
+    --color-raised: #2A231F;
+    --color-text: #F3ECE4;
+    --color-muted: #B8ADA2;
+    --color-accent: #E0956E;
+    --color-accent-2: #D9B48F;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --header-height: 4rem;
+    --radius: 1rem;
+    --content-width: 72rem;
+}
+/* ==========================================================
+   Base
+   ========================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+}
+body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+    line-height: 1.6;
+}
+h1,
+h2,
+h3 {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.1;
+}
+h1 em,
+h2 em {
+    color: var(--color-accent);
+}
+p {
+    margin: 0 0 1rem;
+}
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+a {
+    color: var(--color-accent);
+}
+/* Visible focus for keyboard users */
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+/* Skip link: hidden until focused */
+.skip-link {
+    position: absolute;
+    top: -4rem;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    font-weight: 600;
+}
+.skip-link:focus {
+    top: 1rem;
+}
+/* Respect users who have turned off animations */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
