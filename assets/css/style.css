@@ -780,6 +780,12 @@ dialog::backdrop {
         padding: 0.5rem 1.2rem;
         font-size: 0.95rem;
     }
+    /* Sections: less space above and below, so each one fits
+       on one screen and its content stays vertically centred */
+    main > section {
+        row-gap: 2rem;
+        padding-block: 2rem;
+    }
     /* Hero and About: text and portrait side by side */
     .hero {
         grid-template-columns: 1.1fr 0.9fr;
@@ -793,12 +799,28 @@ dialog::backdrop {
     }
     /* Works: info on the left, carousel on the right */
     .works {
-        grid-template-columns: 20rem 1fr;
+        grid-template-columns: 26rem 1fr;
         align-items: start;
     }
-    /* Background: two timelines side by side */
+    .works h2 {
+        font-size: clamp(2rem, 1rem + 1.5vw, 2.75rem);
+    }
+    /* Card width follows the screen height, so the whole card fits:
+       header, section padding and card text take about 22.5rem */
+    .video-card {
+        flex-basis: min(15rem, calc((100svh - 22.5rem) * 9 / 16));
+    }
+    /* Background: intro on the left, timelines on the right */
+    .background {
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: center;
+    }
+    /* Tighter timelines, so they fit on low laptop screens too */
     .background-timelines {
-        grid-template-columns: 1fr 1fr;
+        gap: 1.75rem;
+    }
+    .timeline li {
+        margin-bottom: 1rem;
     }
     /* Services: intro and cards side by side */
     .services {
@@ -813,7 +835,7 @@ dialog::backdrop {
     }
     /* Works */
     .video-card {
-        flex-basis: 16rem;
+        flex-basis: min(16rem, calc((100svh - 22.5rem) * 9 / 16));
     }
 }
 /* Users who have turned off animations */
