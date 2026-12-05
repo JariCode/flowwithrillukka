@@ -1,21 +1,16 @@
 <!DOCTYPE html>
 <html lang="fi">
-
 <head>
-
     <!-- Basic settings -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <!-- Title and description for search engines -->
     <title>UGC Creator Finland | Puhuttelevaa UGC-sisältöä</title>
     <meta name="description" content="Riina Harjunpää tekee aitoja UGC-videoita ja -kuvia brändeille: hyvinvointi, fitness, beauty ja asusteet. Katso työt ja ota yhteyttä.">
     <link rel="canonical" href="https://example.com/">
-
     <!-- Browser colours (dark theme) -->
     <meta name="theme-color" content="#14110F">
     <meta name="color-scheme" content="dark">
-
     <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fi_FI">
@@ -27,34 +22,25 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Riina Harjunpää, UGC Creator Finland">
-
     <!-- X / Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="UGC Creator Finland">
     <meta name="twitter:description" content="Puhuttelevaa UGC-sisältöä tarinoistasi laadulla.">
     <meta name="twitter:image" content="https://example.com/assets/img/og-image.jpg">
-
     <!-- Favicon -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
     <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
-
 </head>
-
 <body>
-
     <!-- Skip link: lets keyboard users jump straight to the content -->
     <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
-
     <!-- Site header with navigation -->
     <header class="site-header">
-
         <!-- Brand name, links to the top of the page -->
         <a class="brand" href="#alku">
             Riina <span class="brand-accent">Harjunpää</span>
         </a>
-
         <!-- Menu button, visible only on phones and tablets -->
         <button
             class="menu-button"
@@ -64,7 +50,6 @@
             aria-label="Avaa valikko">
             ☰
         </button>
-
         <!-- Main navigation -->
         <nav id="paavalikko" class="main-nav" aria-label="Päävalikko">
             <ul>
@@ -75,18 +60,38 @@
                 <li><a class="nav-cta" href="#yhteys">Ota yhteyttä</a></li>
             </ul>
         </nav>
-
     </header>
-
     <!-- Main content: sections are added here in the next steps -->
     <main id="sisalto">
-
+        <!-- 1. Hero: first view of the page -->
+        <section id="alku" class="hero" aria-labelledby="alku-otsikko">
+            <!-- Text -->
+            <div class="hero-text">
+                <p class="eyebrow">Tervetuloa UGC-portfoliooni</p>
+                <h1 id="alku-otsikko">
+                    Minä olen <em>Riina Harjunpää</em>
+                </h1>
+                <p class="lead">
+                    Puhuttelevaa UGC-sisältöä tarinoistasi laadulla.
+                </p>
+                <!-- Call-to-action buttons -->
+                <p class="hero-actions">
+                    <a class="button button-primary" href="#tyot">Katso työni</a>
+                    <a class="button button-secondary" href="#yhteys">Ota yhteyttä</a>
+                </p>
+            </div>
+            <!-- Portrait in a tilted oval frame -->
+            <figure class="hero-image">
+                <img
+                    src="assets/img/muotokuva-etusivu.jpg"
+                    alt="Riina Harjunpää mustavalkoisessa muotokuvassa"
+                    width="600"
+                    height="800">
+            </figure>
+        </section>
     </main>
-
     <!-- Scripts: video list first, then the main script -->
     <script src="assets/js/videos.js"></script>
     <script src="assets/js/main.js"></script>
-
 </body>
-
 </html>
