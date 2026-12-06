@@ -494,10 +494,13 @@ main > .works {
 .video-card.is-active .video-card-button {
     border-color: var(--color-accent);
 }
-.video-card img {
+/* First frame of the video, or an empty dark box without a file */
+.video-card-media {
+    display: block;
     width: 100%;
     aspect-ratio: 9 / 16;
     object-fit: cover;
+    background: #000;
 }
 .video-card-text {
     display: block;
@@ -518,21 +521,6 @@ main > .works {
     display: block;
     color: var(--color-muted);
     font-size: 0.9rem;
-}
-.video-card-hook {
-    display: block;
-    margin-top: 0.5rem;
-    color: var(--color-accent-2);
-    font-size: 0.85rem;
-    font-style: italic;
-}
-/* Opening line: at most two lines, so every card has the same height */
-.video-card-hook {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
 }
 /* Thin bar under the carousel, width set by main.js */
 .progress {

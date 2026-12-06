@@ -113,22 +113,25 @@ function buildCard(video, index) {
     const item = createElement('li', 'video-card');
     const button = createElement('button', 'video-card-button');
     button.type = 'button';
-    // Cover image: the text next to it already tells what it is
-    const image = createElement('img');
-    image.src = video.poster;
-    image.alt = '';
-    image.width = 270;
-    image.height = 480;
-    image.loading = 'lazy';
-    image.decoding = 'async';
+    // First frame of the video; the card text already tells what it is.
+    // Without a video file the card shows an empty dark box of the same size.
+    let media;
+    if (video.video) {
+        media = createElement('video', 'video-card-media');
+        media.muted = true;
+        media.playsInline = true;
+        media.preload = 'metadata';
+        // #t=0.1 makes browsers (also iOS Safari) show the first frame
+        media.src = video.video + '#t=0.1';
+    } else {
+        media = createElement('span', 'video-card-media');
+    }
+    media.setAttribute('aria-hidden', 'true');
     const text = createElement('span', 'video-card-text');
     text.append(createElement('span', 'video-card-number', twoDigits(VIDEOS.indexOf(video) + 1)));
     text.append(createElement('span', 'video-card-title', video.brand));
     text.append(createElement('span', 'video-card-product', video.product));
-    if (video.hook) {
-        text.append(createElement('span', 'video-card-hook', '”' + video.hook + '”'));
-    }
-    button.append(image, text);
+    button.append(media, text);
     // Clicking a card selects it and opens the player
     button.addEventListener('click', function () {
         stopAutoplay();
@@ -213,23 +216,16 @@ function renderFilters() {
 // Opens the selected video in the player window
 function openPlayer() {
     const video = visibleVideos[currentIndex];
-    let media;
+    // The browser's own controls; without a file only an empty dark box
+    const media = createElement('video');
     if (video.video) {
-        // Real video: loaded only now, with the browser's own controls
-        media = createElement('video');
         media.controls = true;
-        media.preload = 'none';
         media.playsInline = true;
-        media.poster = video.poster;
+        media.preload = 'metadata';
         media.src = video.video;
         media.setAttribute('aria-label', video.brand + ': ' + video.product);
     } else {
-        // Cover image until the real video file is available
-        media = createElement('img');
-        media.src = video.poster;
-        media.alt = video.alt;
-        media.width = 270;
-        media.height = 480;
+        media.setAttribute('aria-hidden', 'true');
     }
     playerMedia.replaceChildren(media);
     playerNumber.textContent = (VIDEOS.indexOf(video) + 1) + ' / ' + VIDEOS.length;
