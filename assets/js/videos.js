@@ -26,14 +26,14 @@ const CATEGORIES = {
 // All videos in the order they are shown
 const VIDEOS = [
     {
-        brand: 'Vella Fit',
+        brand: 'Vellafit',
         product: 'Tärinälauta',
         category: 'fit',
         video: 'assets/video/VellaFit.mp4',
         alt: 'Tärinälauta'
     },
     {
-        brand: 'Vella Fit',
+        brand: 'Vellafit',
         product: 'Bodyskanner',
         category: 'fit',
         video: '',
