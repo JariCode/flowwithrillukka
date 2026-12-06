@@ -467,6 +467,15 @@ main > section {
     flex: 0 0 clamp(12rem, 60vw, 15rem);
     scroll-snap-align: start;
 }
+/* Phones: less space between the buttons and the carousel */
+main > .works {
+    row-gap: 1.5rem;
+}
+/* Phones: card width follows the screen height, so the carousel
+   buttons above and the whole card fit on one screen */
+.video-card {
+    flex-basis: max(9rem, min(clamp(12rem, 60vw, 15rem), (100svh - 24rem) * 9 / 16));
+}
 .video-card-button {
     display: block;
     width: 100%;
@@ -516,6 +525,14 @@ main > section {
     color: var(--color-accent-2);
     font-size: 0.85rem;
     font-style: italic;
+}
+/* Opening line: at most two lines, so every card has the same height */
+.video-card-hook {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
 }
 /* Thin bar under the carousel, width set by main.js */
 .progress {
