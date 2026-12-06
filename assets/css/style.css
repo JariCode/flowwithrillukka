@@ -571,8 +571,15 @@ dialog::backdrop {
     max-height: 65svh;
     margin-inline: auto;
     aspect-ratio: 9 / 16;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: calc(var(--radius) / 2);
+    background-color: #000;
+}
+/* Fullscreen: show the whole portrait video with black bars on the sides */
+#video-player video:fullscreen {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     background-color: #000;
 }
 .player .eyebrow {
