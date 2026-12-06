@@ -304,13 +304,19 @@ main > section {
 .hero {
     align-items: center;
 }
-/* Phones: tighter spacing so the portrait, text and buttons fit on the first screen */
-main > .hero {
-    row-gap: 2rem;
-    padding-block: 2rem;
-}
 .hero-text {
     max-width: 38rem;
+}
+/* Phones: the text fills the first screen on its own, and the portrait
+   comes into view whole when the page is scrolled */
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - var(--header-height) - clamp(4rem, 10vw, 7rem));
+}
+.hero-image {
+    scroll-snap-align: end;
 }
 .hero-actions {
     display: flex;
@@ -335,12 +341,6 @@ main > .hero {
 }
 .hero-image img {
     transform: rotate(-4deg);
-}
-/* Phones: smaller portrait above the text. Its width also follows
-   the screen height, so it fits on short phones too */
-.hero-image {
-    order: -1;
-    width: max(7rem, min(50vw, 12rem, (100svh - 30rem) * 0.75));
 }
 .about-image img {
     transform: rotate(4deg);
@@ -801,8 +801,13 @@ dialog::backdrop {
     .hero {
         grid-template-columns: 1.1fr 0.9fr;
     }
+    /* Desktops: text and portrait share the first screen as before */
+    .hero-text {
+        display: block;
+        min-height: 0;
+    }
     .hero-image {
-        order: 0;
+        scroll-snap-align: none;
     }
     .about {
         grid-template-columns: 1.1fr 0.9fr;
