@@ -234,6 +234,13 @@ function openPlayer() {
     document.body.classList.add('no-scroll');
     player.showModal();
     updateAutoplay();
+    // Start playing right away, the visitor opened the video themselves
+    const playPromise = media.play();
+    if (playPromise !== undefined) {
+        playPromise.catch(() => {
+            // Autoplay was blocked, the visitor can press play instead
+        });
+    }
 }
 /* ----------------------------------------------------------
    Automatic browsing (WCAG 2.2.2: can be paused)
