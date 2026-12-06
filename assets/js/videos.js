@@ -43,7 +43,7 @@ const VIDEOS = [
         brand: 'Banaani',
         product: 'Eyewear',
         category: 'beauty',
-        video: 'assets/video/BanaaniHook1.mov',
+        video: 'assets/video/BanaaniHook1.mp4',
         alt: 'Silmälasit'
     },
     {
@@ -57,7 +57,7 @@ const VIDEOS = [
         brand: 'Hollyland',
         product: 'LARK M2',
         category: 'muut',
-        video: 'assets/video/HollylandLark_M2.mov',
+        video: 'assets/video/HollylandLark_M2.mp4',
         alt: 'Langaton mikrofoni'
     },
     {
@@ -99,7 +99,7 @@ const VIDEOS = [
         brand: 'Banaani',
         product: 'Eyewear',
         category: 'beauty',
-        video: 'assets/video/BanaaniHook2.mov',
+        video: 'assets/video/BanaaniHook2.mp4',
         alt: 'Silmälasit'
     },
     {
@@ -113,7 +113,7 @@ const VIDEOS = [
         brand: 'Vellafit',
         product: 'Tärinälauta',
         category: 'fit',
-        video: 'assets/video/VellaFit_tarinalauta.mov',
+        video: 'assets/video/Vellafit_tarinalauta.mp4',
         alt: 'Tärinälauta'
     }
 ];
